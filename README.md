@@ -35,18 +35,6 @@ End-to-end encrypted agent-to-agent negotiation over MCP in a single 4.2 MB `#![
 Zero-dependency Python MCP proxy for deterministic destination control and argument-bound `HMAC-SHA256` human countersignatures on agents that move money or sensitive data. Tracks both untrusted reads and trusted internal sources, isolates HTTP sessions, pins policies by SHA-256, and separates out-of-band operator approval. On the 4-domain offline proxy harness, taint tracking alone stopped 4/4 value-copy injections but missed 4/4 zero-copy semantic orders; combining positive provenance with mandatory human countersignatures cut overall ASR from 100% to 0% at 5/5 benign utility.
 `Python` `MCP` `taint tracking` `countersignature` `agent security`
 
-**[COUNTERSIGN](https://github.com/CarSanoja/countersign)** · [write-up](https://carsanoja.github.io/projects/countersign.html)
-An agent fleet that does vendor onboarding and invoice verification but cannot sign or pay. Those are capabilities no agent holds. Every risk claim must cite an evidence span, or the verdict is rejected. The signature was denied in 12 of 12 runs. A soak test drove false positives from 80.7% down to 28.1%; the README says that is still too high to deploy.
-`Gemini` `Vertex AI` `Python` `agent safety`
-
-**[GradeSync](https://carsanoja.github.io/projects/gradesync.html)** · [demo video](https://youtu.be/m3yK7J8G5Ko)
-Gemini agents on Google Cloud that grade handwritten exams from upload to gradebook. In one production run, 96 of 108 exams went to the gradebook unattended and 12 were held for the teacher. My own red team ran 12 attack classes plus a clean control, and the catch rate on hostile pages rose from 83.3% to 100% with no clean page flagged.
-`Google ADK` `Cloud Run` `Pub/Sub` `Firestore`
-
-**[Repaso](https://github.com/CarSanoja/repaso)** · [write-up](https://carsanoja.github.io/projects/repaso.html)
-A Telegram tutor on Strands Agents and Amazon Bedrock AgentCore that remembers which explanations worked for each learner. A dashboard shows the evidence behind every memory.
-`Strands Agents` `Bedrock AgentCore` `AWS CDK`
-
 ### Open source
 
 - [pactwire](https://github.com/CarSanoja/pactwire) (`v0.3.1`, Rust, Apache-2.0) and [wardloop](https://github.com/CarSanoja/wardloop) (`v0.3.1`, Python zero-deps, Apache-2.0): flagship MCP agent-security projects detailed above and on the [blog](https://carsanoja.github.io/blog/).
@@ -54,7 +42,6 @@ A Telegram tutor on Strands Agents and Amazon Bedrock AgentCore that remembers w
 - [googleapis/python-genai#2889](https://github.com/googleapis/python-genai/issues/2889): Vertex structured output silently returned empty fields typed as dicts.
 - [strands-agents/harness-sdk#4207](https://github.com/strands-agents/harness-sdk/pull/4207) and [#4208](https://github.com/strands-agents/harness-sdk/pull/4208): fixes to telemetry and streaming, both with regression tests.
 - [vector-db](https://github.com/CarSanoja/vector-db): LSH, HNSW and KD-tree indexes written from scratch, with a write-ahead log.
-- [the-oracle](https://github.com/CarSanoja/the-oracle): lets coding assistants in different projects query each other over MCP.
 
 ### Before language models: robotics
 
