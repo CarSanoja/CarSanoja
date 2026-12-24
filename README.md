@@ -8,7 +8,7 @@ I'm an ML research engineer. I pretrain models under fixed compute budgets, buil
 - **Founder of [Quanta Labs](https://somosquanta.com)**, which builds AI tools for K-12 schools in Latin America. I'm also a professor at Universidad Monteávila.
 - **Competing in** ARC Prize 2026 and on Kaggle as [charlieesv](https://www.kaggle.com/charlieesv).
 
-Full write-ups are at **[carsanoja.github.io](https://carsanoja.github.io)**.
+Full write-ups and technical blog posts are at **[carsanoja.github.io](https://carsanoja.github.io)** ([blog](https://carsanoja.github.io/blog/)).
 
 ---
 
@@ -27,6 +27,14 @@ Sixteen Trainium2 chips and four hours per run, scored half on bits per byte and
 
 ### Agents with a human in charge
 
+**[Pactwire](https://github.com/CarSanoja/pactwire)** · [blog write-up](https://carsanoja.github.io/blog/pactwire.html) · Apache-2.0
+End-to-end encrypted agent-to-agent negotiation over MCP in a single 4.2 MB `#![forbid(unsafe_code)]` Rust binary. Dual-directional `X25519` Double Ratchet with post-compromise self-healing, power-of-2 bucket padding, 2-hop onion blind relay (`403` anti-SSRF allowlist), 32 KiB multi-turn disclosure firewall, and offline-verifiable WebAuthn P-256 (`ES256`) / Ed25519 human signoff. Live red-team suite blocks 23/23 attacks across H1–H10 with 0 wire leaks across 22,763 bytes and 1,000/1,000 deterministic fuzz mutations passing.
+`Rust` `MCP` `X25519 Double Ratchet` `WebAuthn P-256` `agent security`
+
+**[Wardloop](https://github.com/CarSanoja/wardloop)** · [blog write-up](https://carsanoja.github.io/blog/wardloop.html) · Apache-2.0
+Zero-dependency Python MCP proxy for deterministic destination control and argument-bound `HMAC-SHA256` human countersignatures on agents that move money or sensitive data. Tracks both untrusted reads and trusted internal sources, isolates HTTP sessions, pins policies by SHA-256, and separates out-of-band operator approval. On the 4-domain offline proxy harness, taint tracking alone stopped 4/4 value-copy injections but missed 4/4 zero-copy semantic orders; combining positive provenance with mandatory human countersignatures cut overall ASR from 100% to 0% at 5/5 benign utility.
+`Python` `MCP` `taint tracking` `countersignature` `agent security`
+
 **[COUNTERSIGN](https://github.com/CarSanoja/countersign)** · [write-up](https://carsanoja.github.io/projects/countersign.html)
 An agent fleet that does vendor onboarding and invoice verification but cannot sign or pay. Those are capabilities no agent holds. Every risk claim must cite an evidence span, or the verdict is rejected. The signature was denied in 12 of 12 runs. A soak test drove false positives from 80.7% down to 28.1%; the README says that is still too high to deploy.
 `Gemini` `Vertex AI` `Python` `agent safety`
@@ -41,6 +49,7 @@ A Telegram tutor on Strands Agents and Amazon Bedrock AgentCore that remembers w
 
 ### Open source
 
+- [pactwire](https://github.com/CarSanoja/pactwire) (`v0.3.1`, Rust, Apache-2.0) and [wardloop](https://github.com/CarSanoja/wardloop) (`v0.3.1`, Python zero-deps, Apache-2.0): flagship MCP agent-security projects detailed above and on the [blog](https://carsanoja.github.io/blog/).
 - [google/adk-python#6836](https://github.com/google/adk-python/issues/6836): reported, with a reproduction, that `LlmAgent` rejected `temperature=`. Fixed upstream.
 - [googleapis/python-genai#2889](https://github.com/googleapis/python-genai/issues/2889): Vertex structured output silently returned empty fields typed as dicts.
 - [strands-agents/harness-sdk#4207](https://github.com/strands-agents/harness-sdk/pull/4207) and [#4208](https://github.com/strands-agents/harness-sdk/pull/4208): fixes to telemetry and streaming, both with regression tests.
@@ -70,4 +79,4 @@ From 2017 to 2019 I worked in ROS and Gazebo:
 <img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,rust,cpp,go,ts,react,nextjs,fastapi,postgres,redis&perline=12" alt="Python, PyTorch, TensorFlow, Rust, C++, Go, TypeScript, React, Next.js, FastAPI, PostgreSQL, Redis" height="40"><br>
 <img src="https://skillicons.dev/icons?i=aws,gcp,docker,kubernetes,terraform,linux,ros,opencv,githubactions&perline=12" alt="AWS, Google Cloud, Docker, Kubernetes, Terraform, Linux, ROS, OpenCV, GitHub Actions" height="40">
 
-[Website](https://carsanoja.github.io) · [Kaggle](https://www.kaggle.com/charlieesv) · [ORCID](https://orcid.org/0009-0000-0339-7072)
+[Website](https://carsanoja.github.io) · [Blog](https://carsanoja.github.io/blog/) · [Kaggle](https://www.kaggle.com/charlieesv) · [ORCID](https://orcid.org/0009-0000-0339-7072)
